@@ -28,6 +28,7 @@ for d in */.git; do
     git pull --ff-only --recurse-submodules=yes
     git submodule init
     git remote prune origin
+    git gc --auto
 
     # Change directory ...
     cd "${HOME}/Repositories" || exit 1
