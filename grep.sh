@@ -17,6 +17,7 @@ cd "${HOME}/Repositories" || exit 1
 for d in */.git; do
     # Clear the terminal and then run grep ...
     clear
+    echo "\"$(dirname "${d}")\" repository:"
     readarray -t fnames < <(                                                    \
         find "$(dirname "${d}")" -type f 2> /dev/null | grep -v -F              \
         -e .git/                                                                \
