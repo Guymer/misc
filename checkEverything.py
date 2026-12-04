@@ -6,30 +6,36 @@ def checkAddArgument(nodeIn, fNameIn, /):
     Check that all "parser.add_argument()" calls specify the type.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is not an attribute of a class/module ...
     if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "parser.add_argument()" call ...
+    # Skip this function call if it is not a "parser.add_argument()" call ...
     if nodeIn.func.attr != "add_argument":
         return
     if nodeIn.func.value.id != "parser":
         return
 
-    # Skip this node if it is a Boolean flag ...
+    # Skip this function call if it is a Boolean flag ...
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "action":
-            if keyword.value.value in ["store_false", "store_true",]:
+            if keyword.value.value in frozenset(
+                [
+                    "store_false",
+                    "store_true",
+                ]
+            ):
                 skip = True
                 break
     if skip:
         return
 
-    # Skip this node if it sets the argument type ...
+    # Skip this function call if it sets the argument type ...
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "type":
@@ -49,29 +55,32 @@ def checkCartopy(nodeIn, fNameIn, /):
     the interpolation or the resampling.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is not an attribute of a class/module ...
     if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "ax*.stock_img()" call or a
-    # "ax*.background_img()" call or a "ax*.add_image()" call or a
-    # "ax*.imshow()" call or a "ax*.pcolormesh()" call ...
-    if nodeIn.func.attr not in [
-        "stock_img",
-        "background_img",
-        "add_image",
-        "imshow",
-        "pcolormesh",
-    ]:
+    # Skip this function call if it is not a "ax*.add_image()" call or a
+    # "ax*.background_img()" call or a "ax*.imshow()" call or a
+    # "ax*.pcolormesh()" call or a "ax*.stock_img()" call ...
+    if nodeIn.func.attr not in frozenset(
+        [
+            "add_image",
+            "background_img",
+            "imshow",
+            "pcolormesh",
+            "stock_img",
+        ]
+    ):
         return
     if not nodeIn.func.value.id.startswith("ax"):
         return
 
-    # Print message if this node does not set the "regrid_shape" keyword
-    # argument ...
+    # Print message if this function call does not set the "regrid_shape"
+    # keyword argument ...
     setsKeyword = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "regrid_shape":
@@ -80,7 +89,8 @@ def checkCartopy(nodeIn, fNameIn, /):
     if not setsKeyword:
         print(f"\"{fNameIn}\" has a \"{nodeIn.func.value.id}.{nodeIn.func.attr}()\" call without specifying \"regrid_shape\".")
 
-    # Print message if this node sets the "interpolation" keyword argument ...
+    # Print message if this function call sets the "interpolation" keyword
+    # argument ...
     setsKeyword = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "interpolation":
@@ -89,7 +99,7 @@ def checkCartopy(nodeIn, fNameIn, /):
     if setsKeyword:
         print(f"\"{fNameIn}\" has a \"{nodeIn.func.value.id}.{nodeIn.func.attr}()\" call which specifies \"interpolation\".")
 
-    # Print message if this node sets the "resample" keyword argument ...
+    # Print message if this function call sets the "resample" keyword argument ...
     setsKeyword = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "resample":
@@ -104,14 +114,15 @@ def checkImread(nodeIn, fNameIn, /):
     Warn about "matplotlib.pyplot.imread()" calls.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is not an attribute of a class/module ...
     if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "matplotlib.pyplot.imread()" call ...
+    # Skip this function call if it is not a "matplotlib.pyplot.imread()" call ...
     if nodeIn.func.attr != "imread":
         return
     if nodeIn.func.value.attr != "pyplot":
@@ -128,20 +139,21 @@ def checkLegend(nodeIn, fNameIn, /):
     Check that all "ax*.legend()" calls specify the location.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is not an attribute of a class/module ...
     if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "ax*.legend()" call ...
+    # Skip this function call if it is not a "ax*.legend()" call ...
     if nodeIn.func.attr != "legend":
         return
     if not nodeIn.func.value.id.startswith("ax"):
         return
 
-    # Skip this node if it sets the "loc" keyword argument ...
+    # Skip this function call if it sets the "loc" keyword argument ...
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "loc":
@@ -159,18 +171,20 @@ def checkMap(nodeIn, fNameIn, /):
     Check that all "map()" calls specify the strictness.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is an attribute of a class/module or a
+    # subscript ...
     if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "map()" call ...
+    # Skip this function call if it is not a "map()" call ...
     if nodeIn.func.id != "map":
         return
 
-    # Skip this node if it sets the "strict" keyword argument ...
+    # Skip this function call if it sets the "strict" keyword argument ...
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "strict":
@@ -189,11 +203,8 @@ def checkMode(nodeIn, fNameIn, /):
     be a mode.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
-        return
-    if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
         return
 
     # Loop over all arguments ...
@@ -217,31 +228,84 @@ def checkMode(nodeIn, fNameIn, /):
 # Define function ...
 def checkOpen(nodeIn, fNameIn, /):
     """
-    Check that all "open()" calls specify the mode.
+    Check that all "open()", "XXX.open()", "XXX.YYY.open()" and
+    "XXX.YYY.ZZZ.open()" calls specify the mode.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
-    if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
+
+    # Skip this function call if it is a subscript ...
+    if isinstance(nodeIn.func, ast.Subscript):                                  # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "open()" call ...
-    if nodeIn.func.id != "open":
+    # Check if this function call is not an attribute of a class/module ...
+    if isinstance(nodeIn.func, ast.Name):                                       # pylint: disable=E0606
+        # Skip this function call if it is not an "open()" call ...
+        if nodeIn.func.id != "open":
+            return
+
+        # Skip this function call if it sets the "mode" keyword argument ...
+        skip = False
+        for keyword in nodeIn.keywords:
+            if keyword.arg == "mode":
+                skip = True
+                break
+        if skip:
+            return
+
+        # Print ...
+        print(f"\"{fNameIn}\" uses \"open()\" without specifying the mode.")
         return
 
-    # Skip this node if it sets the "mode" keyword argument ...
-    skip = False
-    for keyword in nodeIn.keywords:
-        if keyword.arg == "mode":
-            skip = True
-            break
-    if skip:
-        return
+    # Check if this function call is an attribute of a class/module ...
+    if isinstance(nodeIn.func, ast.Attribute):                                  # pylint: disable=E0606
+        # Skip this function call if it is not an "open()" call ...
+        if nodeIn.func.attr != "open":
+            return
 
-    # Print ...
-    print(f"\"{fNameIn}\" uses \"open()\" without specifying the mode.")
+        # Skip this function call if it sets the "mode" keyword argument ...
+        skip = False
+        for keyword in nodeIn.keywords:
+            if keyword.arg == "mode":
+                skip = True
+                break
+        if skip:
+            return
+
+        # Check if this function call's parent is not also an attribute of a
+        # class/module ...
+        if isinstance(nodeIn.func.value, ast.Name):                             # pylint: disable=E0606
+            # Print ...
+            print(f"\"{fNameIn}\" uses \"{nodeIn.func.value.id}.open()\" without specifying the mode.")
+            return
+
+        # Check if this function call's parent is also an attribute of a
+        # class/module ...
+        if isinstance(nodeIn.func.value, ast.Attribute):                        # pylint: disable=E0606
+            # Check if this function call's grand-parent is not also an
+            # attribute of a class/module ...
+            if isinstance(nodeIn.func.value.value, ast.Name):                   # pylint: disable=E0606
+                # Print ...
+                print(f"\"{fNameIn}\" uses \"{nodeIn.func.value.value.id}.{nodeIn.func.value.attr}.open()\" without specifying the mode.")
+                return
+
+            # Check if this function call's grand-parent is also an attribute of
+            # a class/module ...
+            if isinstance(nodeIn.func.value.value, ast.Attribute):              # pylint: disable=E0606
+                # Check if this function call's great-grand-parent is not also
+                # an attribute of a class/module ...
+                if isinstance(nodeIn.func.value.value.value, ast.Name):         # pylint: disable=E0606
+                    # Print ...
+                    print(f"\"{fNameIn}\" uses \"{nodeIn.func.value.value.value.id}.{nodeIn.func.value.value.attr}.{nodeIn.func.value.attr}.open()\" without specifying the mode.")
+                    return
+
+        # Cry ...
+        raise Exception(f"how deep is {ast.dump(nodeIn)}?") from None
+
+    # Cry ...
+    raise Exception("this should never happen") from None
 
 # Define function ...
 def checkPost(nodeIn, fNameIn, /):
@@ -249,20 +313,21 @@ def checkPost(nodeIn, fNameIn, /):
     Check that all "requests.post()" calls specify the timeout.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is not an attribute of a class/module ...
     if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "requests.post()" call ...
+    # Skip this function call if it is not a "requests.post()" call ...
     if nodeIn.func.attr != "post":
         return
     if nodeIn.func.value.id != "requests":
         return
 
-    # Skip this node if it sets the "timeout" keyword argument ...
+    # Skip this function call if it sets the "timeout" keyword argument ...
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "timeout":
@@ -281,21 +346,28 @@ def checkRun(nodeIn, fNameIn, /):
     and whether to check the result.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is not an attribute of a class/module ...
     if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "subprocess.run()" call ...
+    # Skip this function call if it is not a "subprocess.run()" call ...
     if nodeIn.func.attr != "run":
         return
     if nodeIn.func.value.id != "subprocess":
         return
 
     # Loop over keyword arguments ...
-    for kwArg in ["check", "encoding", "timeout",]:
+    for kwArg in frozenset(
+        [
+            "check",
+            "encoding",
+            "timeout",
+        ]
+    ):
         # Skip this keyword argument if it is set ...
         skip = False
         for keyword in nodeIn.keywords:
@@ -314,18 +386,20 @@ def checkZip(nodeIn, fNameIn, /):
     Check that all "zip()" calls specify the strictness.
     """
 
-    # Skip this node if it is not a function call (or if it is not an attribute
-    # call) ...
+    # Skip this node if it is not a function call ...
     if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
         return
+
+    # Skip this function call if it is an attribute of a class/module or a
+    # subscript ...
     if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
         return
 
-    # Skip this node if it is not a "zip()" call ...
+    # Skip this function call if it is not a "zip()" call ...
     if nodeIn.func.id != "zip":
         return
 
-    # Skip this node if it sets the "strict" keyword argument ...
+    # Skip this function call if it sets the "strict" keyword argument ...
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "strict":
@@ -371,9 +445,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     # **************************************************************************
-
-    # TODO: Check that "mode" is present for all "open()" calls, e.g.,
-    #       "PIL.Image.open()" too.
 
     # Loop over files in folder ...
     for fName in pyguymer3.return_file_list(
