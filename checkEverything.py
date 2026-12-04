@@ -24,11 +24,9 @@ def checkAddArgument(nodeIn, fNameIn, /):
     skip = False
     for keyword in nodeIn.keywords:
         if keyword.arg == "action":
-            if keyword.value.value in frozenset(
-                [
-                    "store_false",
-                    "store_true",
-                ]
+            if keyword.value.value in (
+                "store_false",
+                "store_true",
             ):
                 skip = True
                 break
@@ -66,14 +64,12 @@ def checkCartopy(nodeIn, fNameIn, /):
     # Skip this function call if it is not a "ax*.add_image()" call or a
     # "ax*.background_img()" call or a "ax*.imshow()" call or a
     # "ax*.pcolormesh()" call or a "ax*.stock_img()" call ...
-    if nodeIn.func.attr not in frozenset(
-        [
-            "add_image",
-            "background_img",
-            "imshow",
-            "pcolormesh",
-            "stock_img",
-        ]
+    if nodeIn.func.attr not in (
+        "add_image",
+        "background_img",
+        "imshow",
+        "pcolormesh",
+        "stock_img",
     ):
         return
     if not nodeIn.func.value.id.startswith("ax"):
@@ -212,15 +208,13 @@ def checkMode(nodeIn, fNameIn, /):
         # Check if this argument is a constant ...
         if isinstance(arg, ast.Constant):
             # Check if this constant argument is a possible mode ...
-            if arg.value in frozenset(
-                [
-                    "r",
-                    "rb",
-                    "rt",
-                    "w",
-                    "wb",
-                    "wt",
-                ]
+            if arg.value in (
+                "r",
+                "rb",
+                "rt",
+                "w",
+                "wb",
+                "wt",
             ):
                 # Print ...
                 print(f"\"{fNameIn}\" calls \"{nodeIn.func.id}\" with a positional argument which looks like a mode (\"{arg.value}\").")
@@ -361,12 +355,10 @@ def checkRun(nodeIn, fNameIn, /):
         return
 
     # Loop over keyword arguments ...
-    for kwArg in frozenset(
-        [
-            "check",
-            "encoding",
-            "timeout",
-        ]
+    for kwArg in (
+        "check",
+        "encoding",
+        "timeout",
     ):
         # Skip this keyword argument if it is set ...
         skip = False
