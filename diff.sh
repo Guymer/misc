@@ -24,6 +24,7 @@ for d in */.git; do
 
     # Clear the terminal and then print the difference ...
     clear
+    echo "\"$(dirname "${d}")\" repository:"
     # git diff
     git diff --ignore-all-space
     # git diff --ignore-all-space --word-diff
