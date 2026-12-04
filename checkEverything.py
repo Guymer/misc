@@ -183,6 +183,38 @@ def checkMap(nodeIn, fNameIn, /):
     print(f"\"{fNameIn}\" uses \"map()\" without specifying the strictness.")
 
 # Define function ...
+def checkMode(nodeIn, fNameIn, /):
+    """
+    Check that no calls specify a positional argument that looks like it might
+    be a mode.
+    """
+
+    # Skip this node if it is not a function call (or if it is not an attribute
+    # call) ...
+    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+        return
+    if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
+        return
+
+    # Loop over all arguments ...
+    for arg in nodeIn.args:
+        # Check if this argument is a constant ...
+        if isinstance(arg, ast.Constant):
+            # Check if this constant argument is a possible mode ...
+            if arg.value in frozenset(
+                [
+                    "r",
+                    "rb",
+                    "rt",
+                    "w",
+                    "wb",
+                    "wt",
+                ]
+            ):
+                # Print ...
+                print(f"\"{fNameIn}\" calls \"{nodeIn.func.id}\" with a positional argument which looks like a mode (\"{arg.value}\").")
+
+# Define function ...
 def checkOpen(nodeIn, fNameIn, /):
     """
     Check that all "open()" calls specify the mode.
@@ -340,8 +372,8 @@ if __name__ == "__main__":
 
     # **************************************************************************
 
-    # TODO: Add checks for "mode" as a keyword argument rather than a positional
-    #       argument.
+    # TODO: Check that "mode" is present for all "open()" calls, e.g.,
+    #       "PIL.Image.open()" too.
 
     # Loop over files in folder ...
     for fName in pyguymer3.return_file_list(
@@ -386,6 +418,7 @@ if __name__ == "__main__":
                 checkImread(node, fName)
                 checkLegend(node, fName)
                 checkMap(node, fName)
+                checkMode(node, fName)
                 checkOpen(node, fName)
                 checkPost(node, fName)
                 checkRun(node, fName)
