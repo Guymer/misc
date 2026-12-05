@@ -4,6 +4,7 @@
 # NOTE: See https://docs.python.org/3.13/library/multiprocessing.html#the-spawn-and-forkserver-start-methods
 if __name__ == "__main__":
     # Import standard modules ...
+    import argparse
     import json
     import os
     import string
@@ -23,6 +24,27 @@ if __name__ == "__main__":
 
     # **************************************************************************
 
+    # Create argument parser and parse the arguments ...
+    parser = argparse.ArgumentParser(
+           allow_abbrev = False,
+            description = "Convert the NUBASE 2020 text file to a JSON file.",
+        formatter_class = argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument(
+        "--debug",
+        action = "store_true",
+          help = "print debug messages",
+    )
+    parser.add_argument(
+        "--timeout",
+        default = 60.0,
+           help = "the timeout for any requests/subprocess calls (in seconds)",
+           type = float,
+    )
+    args = parser.parse_args()
+
+    # **************************************************************************
+
     # Check if the dataset is missing ...
     if not os.path.exists("nubase_4.mas20.txt"):
         print("Downloading \"nubase_4.mas20.txt\" ...")
@@ -35,7 +57,8 @@ if __name__ == "__main__":
                 sess,
                 "https://www.anl.gov/sites/www/files/2022-11/nubase_4.mas20.txt",
                 "nubase_4.mas20.txt",
-                timeout = 60.0,
+                  debug = args.debug,
+                timeout = args.timeout,
                  verify = True,
             )
 
@@ -49,7 +72,11 @@ if __name__ == "__main__":
         rawNucs = {}
 
         # Open dataset ...
-        with open("nubase_4.mas20.txt", mode = "rt", encoding = "utf-8") as fObj:
+        with open(
+            "nubase_4.mas20.txt",
+            encoding = "utf-8",
+                mode = "rt",
+        ) as fObj:
             # Loop over lines in dataset ...
             for line in fObj:
                 # Skip this line if it does not appear to be data ...
@@ -108,7 +135,11 @@ if __name__ == "__main__":
                 rawNucs[key] = rawNuc
 
         # Save raw nuclides database ...
-        with open("rawNucs.json", mode = "wt", encoding = "utf-8") as fObj:
+        with open(
+            "rawNucs.json",
+            encoding = "utf-8",
+                mode = "wt",
+        ) as fObj:
             json.dump(
                 rawNucs,
                 fObj,
@@ -130,7 +161,11 @@ if __name__ == "__main__":
         }
 
         # Load raw nuclides database ...
-        with open("rawNucs.json", mode = "rt", encoding = "utf-8") as fObj:
+        with open(
+            "rawNucs.json",
+            encoding = "utf-8",
+                mode = "rt",
+        ) as fObj:
             rawNucs = json.load(fObj)
 
         # Loop over raw nuclides ...
@@ -190,7 +225,11 @@ if __name__ == "__main__":
             simple["physicalNuclides"][nucKey] = float(rawNuc["A"]) + mass      # [amu]
 
         # Save raw nuclides database ...
-        with open("simple.json", mode = "wt", encoding = "utf-8") as fObj:
+        with open(
+            "simple.json",
+            encoding = "utf-8",
+                mode = "wt",
+        ) as fObj:
             json.dump(
                 simple,
                 fObj,
