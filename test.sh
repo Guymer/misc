@@ -75,7 +75,7 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
     # **************************************************************************
 
     # Check that there are FORTRAN files ...
-    if grep -E "\.[fF]90$" "${d}/git-files.txt" &> /dev/null; then
+    if grep -E "\.[fF]90\$" "${d}/git-files.txt" &> /dev/null; then
         # Check that Fortitude is installed ...
         if type "${fortitude}" &> /dev/null; then
             # Check that there is a Fortitude configuration file ...
@@ -102,7 +102,7 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
     # **************************************************************************
 
     # Check that there are Python files ...
-    if grep -E "\.py$" "${d}/git-files.txt" &> /dev/null; then
+    if grep -E "\.py\$" "${d}/git-files.txt" &> /dev/null; then
         # Check that Python is installed ...
         if type "${python}" &> /dev/null; then
             # Check that MyPy is installed ...
@@ -134,7 +134,7 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
                     tmp1="$(mktemp)"
                     while IFS= read -r f; do
                         echo "${d}/${f}" >> "${tmp1}"
-                    done < <(grep -E "\.py$" "${d}/git-files.txt" | grep -v -E "^${prefix}/")
+                    done < <(grep -E "\.py\$" "${d}/git-files.txt" | grep -v -E "^${prefix}/")
 
                     printf "%-133s : " "Testing \"${d}\" using MyPy (as a Python script directory)"
 
@@ -191,7 +191,7 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
                     tmp1="$(mktemp)"
                     while IFS= read -r f; do
                         echo "${d}/${f}" >> "${tmp1}"
-                    done < <(grep -E "\.py$" "${d}/git-files.txt" | grep -v -E "^${prefix}/")
+                    done < <(grep -E "\.py\$" "${d}/git-files.txt" | grep -v -E "^${prefix}/")
 
                     printf "%-133s : " "Testing \"${d}\" using PyLint (as a Python script directory)"
 
@@ -222,18 +222,18 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
     # **************************************************************************
 
     # Check that there are BASH files ...
-    if grep -E "\.sh$" "${d}/git-files.txt" &> /dev/null; then
+    if grep -E "\.sh\$" "${d}/git-files.txt" &> /dev/null; then
         # Check that ShellCheck is installed ...
         if type "${shellcheck}" &> /dev/null; then
             # Check that there is a ShellCheck configuration file ...
             if [[ -f "${d}/.shellcheckrc" ]]; then
-                printf "%-133s : " "Testing \"${d}\" using ShellCheck (as a BASH directory)"
+                printf "%-133s : " "Testing \"${d}\" using ShellCheck (as a BASH script directory)"
 
                 # Find all of the BASH scripts that are not part of Git submodules ...
                 tmp1="$(mktemp)"
                 while IFS= read -r f; do
                     echo "${d}/${f}" >> "${tmp1}"
-                done < <(grep -E "\.sh$" "${d}/git-files.txt")
+                done < <(grep -E "\.sh\$" "${d}/git-files.txt")
 
                 # Run ShellCheck on the Shell script directory ...
                 ln -sf "${d}/.shellcheckrc" ".shellcheckrc"
