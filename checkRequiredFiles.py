@@ -25,6 +25,13 @@ if __name__ == "__main__":
         formatter_class = argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument(
+        "--git-path",
+        default = shutil.which("git"),
+           dest = "gitPath",
+           help = "the path to the \"git\" binary",
+           type = str,
+    )
+    parser.add_argument(
         "--timeout",
         default = 60.0,
            help = "the timeout for any requests/subprocess calls (in seconds)",
@@ -44,16 +51,19 @@ if __name__ == "__main__":
         dName = os.path.dirname(gName)
         onGist = pyguymer3.git_remote(
             dName,
+            gitPath = args.gitPath,
             timeout = args.timeout,
         ).startswith("git@gist.github.com:")
         onGitHub = pyguymer3.git_remote(
             dName,
+            gitPath = args.gitPath,
             timeout = args.timeout,
         ).startswith("git@github.com:")
 
         # Find all files in the Git repository ...
         gFiles = pyguymer3.git_files(
             dName,
+            gitPath = args.gitPath,
             timeout = args.timeout,
         )
 
