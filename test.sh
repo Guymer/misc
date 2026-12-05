@@ -16,7 +16,6 @@ fi
 
 # NOTE: Currently, the following PyLint checks are hard-coded to be disabled (so
 #       that I can concentrate on fixing all the others first):
-#         * C0301 - Line too long
 #         * R0801 - Similar lines in %s files
 
 # Define binaries and check that they exist ...
@@ -107,15 +106,15 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
         if type "${python}" &> /dev/null; then
             # Check that MyPy is installed ...
             if type "${mypy}" &> /dev/null; then
+                # Clean the Python module ...
+                find "${d}" -type f -name "*.pyc" -delete
+                find "${d}" -type d -name "__pycache__" -delete
+
                 # Check that there is a MyPy configuration file ...
                 if [[ -f "${d}/.mypy.ini" ]]; then
                     # Check if it is a Python module ...
                     if [[ -f "${init}" ]]; then
                         printf "%-133s : " "Testing \"${prefix}\" using MyPy (as a Python module)"
-
-                        # Clean the Python module ...
-                        find "${prefix}" -type f -name "*.pyc" -delete
-                        find "${prefix}" -type d -name "__pycache__" -delete
 
                         # Run MyPy on the Python module ...
                         ${mypy}                                                 \
@@ -129,14 +128,14 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
                         fi
                     fi
 
+                    printf "%-133s : " "Testing \"${d}\" using MyPy (as a Python script directory)"
+
                     # Find all of the Python scripts that are not part of Git
                     # submodules or the Python module ...
                     tmp1="$(mktemp)"
                     while IFS= read -r f; do
                         echo "${d}/${f}" >> "${tmp1}"
                     done < <(grep -E "\.py\$" "${d}/git-files.txt" | grep -v -E "^${prefix}/")
-
-                    printf "%-133s : " "Testing \"${d}\" using MyPy (as a Python script directory)"
 
                     # Run MyPy on the Python script directory ...
                     readarray -t fNames < "${tmp1}"
@@ -168,14 +167,10 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
                     if [[ -f "${init}" ]]; then
                         printf "%-133s : " "Testing \"${prefix}\" using PyLint (as a Python module)"
 
-                        # Clean the Python module ...
-                        find "${prefix}" -type f -name "*.pyc" -delete
-                        find "${prefix}" -type d -name "__pycache__" -delete
-
                         # Run PyLint on the Python module ...
                         ${pylint}                                               \
                             --rcfile="${d}/.pylint.ini"                         \
-                            --disable=C0301,R0801                               \
+                            --disable=R0801                                     \
                             "${prefix}" &> "${prefix}/pylint.log"
 
                         # Check if it is perfect ...
@@ -186,6 +181,8 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
                         fi
                     fi
 
+                    printf "%-133s : " "Testing \"${d}\" using PyLint (as a Python script directory)"
+
                     # Find all of the Python scripts that are not part of Git
                     # submodules or the Python module ...
                     tmp1="$(mktemp)"
@@ -193,13 +190,11 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
                         echo "${d}/${f}" >> "${tmp1}"
                     done < <(grep -E "\.py\$" "${d}/git-files.txt" | grep -v -E "^${prefix}/")
 
-                    printf "%-133s : " "Testing \"${d}\" using PyLint (as a Python script directory)"
-
                     # Run PyLint on the Python script directory ...
                     readarray -t fNames < "${tmp1}"
                     ${pylint}                                                   \
                         --rcfile="${d}/.pylint.ini"                             \
-                        --disable=C0301,R0801                                   \
+                        --disable=R0801                                         \
                         "${fNames[@]}" &> "${d}/pylint.log"
 
                     # Check if it is perfect ...
@@ -229,13 +224,14 @@ for g in $(find -X . -name .git 2> /dev/null | sort | cut -c 3-); do
             if [[ -f "${d}/.shellcheckrc" ]]; then
                 printf "%-133s : " "Testing \"${d}\" using ShellCheck (as a BASH script directory)"
 
-                # Find all of the BASH scripts that are not part of Git submodules ...
+                # Find all of the BASH scripts that are not part of Git
+                # submodules ...
                 tmp1="$(mktemp)"
                 while IFS= read -r f; do
                     echo "${d}/${f}" >> "${tmp1}"
                 done < <(grep -E "\.sh\$" "${d}/git-files.txt")
 
-                # Run ShellCheck on the Shell script directory ...
+                # Run ShellCheck on the BASH script directory ...
                 ln -sf "${d}/.shellcheckrc" ".shellcheckrc"
                 readarray -t fNames < "${tmp1}"
                 if ${shellcheck} -x "${fNames[@]}" &> "${d}/shellcheck.log"; then
