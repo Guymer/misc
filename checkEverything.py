@@ -6,12 +6,15 @@ def checkAddArgument(nodeIn, fNameIn, /):
     Check that all "parser.add_argument()" calls specify the type.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is not an attribute of a class/module ...
-    if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Attribute):
         return
 
     # Skip this function call if it is not a "parser.add_argument()" call ...
@@ -53,12 +56,15 @@ def checkCartopy(nodeIn, fNameIn, /):
     the interpolation or the resampling.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is not an attribute of a class/module ...
-    if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Attribute):
         return
 
     # Skip this function call if it is not a "ax*.add_image()" call or a
@@ -110,12 +116,15 @@ def checkImread(nodeIn, fNameIn, /):
     Warn about "matplotlib.pyplot.imread()" calls.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is not an attribute of a class/module ...
-    if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Attribute):
         return
 
     # Skip this function call if it is not a "matplotlib.pyplot.imread()" call ...
@@ -135,12 +144,15 @@ def checkLegend(nodeIn, fNameIn, /):
     Check that all "ax*.legend()" calls specify the location.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is not an attribute of a class/module ...
-    if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Attribute):
         return
 
     # Skip this function call if it is not a "ax*.legend()" call ...
@@ -167,13 +179,16 @@ def checkMap(nodeIn, fNameIn, /):
     Check that all "map()" calls specify the strictness.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is an attribute of a class/module or a
     # subscript ...
-    if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Name):
         return
 
     # Skip this function call if it is not a "map()" call ...
@@ -199,8 +214,11 @@ def checkMode(nodeIn, fNameIn, /):
     be a mode.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Loop over all arguments ...
@@ -226,16 +244,19 @@ def checkOpen(nodeIn, fNameIn, /):
     "XXX.YYY.ZZZ.open()" calls specify the mode.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is a subscript ...
-    if isinstance(nodeIn.func, ast.Subscript):                                  # pylint: disable=E0606
+    if isinstance(nodeIn.func, ast.Subscript):
         return
 
     # Check if this function call is not an attribute of a class/module ...
-    if isinstance(nodeIn.func, ast.Name):                                       # pylint: disable=E0606
+    if isinstance(nodeIn.func, ast.Name):
         # Skip this function call if it is not an "open()" call ...
         if nodeIn.func.id != "open":
             return
@@ -254,7 +275,7 @@ def checkOpen(nodeIn, fNameIn, /):
         return
 
     # Check if this function call is an attribute of a class/module ...
-    if isinstance(nodeIn.func, ast.Attribute):                                  # pylint: disable=E0606
+    if isinstance(nodeIn.func, ast.Attribute):
         # Skip this function call if it is not an "open()" call ...
         if nodeIn.func.attr != "open":
             return
@@ -270,27 +291,27 @@ def checkOpen(nodeIn, fNameIn, /):
 
         # Check if this function call's parent is not also an attribute of a
         # class/module ...
-        if isinstance(nodeIn.func.value, ast.Name):                             # pylint: disable=E0606
+        if isinstance(nodeIn.func.value, ast.Name):
             # Print ...
             print(f"\"{fNameIn}\" uses \"{nodeIn.func.value.id}.open()\" without specifying the mode.")
             return
 
         # Check if this function call's parent is also an attribute of a
         # class/module ...
-        if isinstance(nodeIn.func.value, ast.Attribute):                        # pylint: disable=E0606
+        if isinstance(nodeIn.func.value, ast.Attribute):
             # Check if this function call's grand-parent is not also an
             # attribute of a class/module ...
-            if isinstance(nodeIn.func.value.value, ast.Name):                   # pylint: disable=E0606
+            if isinstance(nodeIn.func.value.value, ast.Name):
                 # Print ...
                 print(f"\"{fNameIn}\" uses \"{nodeIn.func.value.value.id}.{nodeIn.func.value.attr}.open()\" without specifying the mode.")
                 return
 
             # Check if this function call's grand-parent is also an attribute of
             # a class/module ...
-            if isinstance(nodeIn.func.value.value, ast.Attribute):              # pylint: disable=E0606
+            if isinstance(nodeIn.func.value.value, ast.Attribute):
                 # Check if this function call's great-grand-parent is not also
                 # an attribute of a class/module ...
-                if isinstance(nodeIn.func.value.value.value, ast.Name):         # pylint: disable=E0606
+                if isinstance(nodeIn.func.value.value.value, ast.Name):
                     # Print ...
                     print(f"\"{fNameIn}\" uses \"{nodeIn.func.value.value.value.id}.{nodeIn.func.value.value.attr}.{nodeIn.func.value.attr}.open()\" without specifying the mode.")
                     return
@@ -307,12 +328,15 @@ def checkPost(nodeIn, fNameIn, /):
     Check that all "requests.post()" calls specify the timeout.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is not an attribute of a class/module ...
-    if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Attribute):
         return
 
     # Skip this function call if it is not a "requests.post()" call ...
@@ -340,12 +364,15 @@ def checkRun(nodeIn, fNameIn, /):
     and whether to check the result.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is not an attribute of a class/module ...
-    if not isinstance(nodeIn.func, ast.Attribute):                              # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Attribute):
         return
 
     # Skip this function call if it is not a "subprocess.run()" call ...
@@ -378,13 +405,16 @@ def checkZip(nodeIn, fNameIn, /):
     Check that all "zip()" calls specify the strictness.
     """
 
+    # Import standard modules ...
+    import ast
+
     # Skip this node if it is not a function call ...
-    if not isinstance(nodeIn, ast.Call):                                        # pylint: disable=E0606
+    if not isinstance(nodeIn, ast.Call):
         return
 
     # Skip this function call if it is an attribute of a class/module or a
     # subscript ...
-    if not isinstance(nodeIn.func, ast.Name):                                   # pylint: disable=E0606
+    if not isinstance(nodeIn.func, ast.Name):
         return
 
     # Skip this function call if it is not a "zip()" call ...
@@ -475,6 +505,9 @@ if __name__ == "__main__":
         for body in tree.body:
             # Loop over nodes in the body ...
             for node in ast.walk(body):
+                # TODO: Think about adding `allow_nan = False,` to all
+                #       `json.dump()` so that strict JSON is always written.
+
                 # Check everything ...
                 checkAddArgument(node, fName)
                 checkCartopy(node, fName)
