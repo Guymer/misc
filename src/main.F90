@@ -15,7 +15,7 @@ PROGRAM main
     arr = 1.0e0_REAL64
 
     WRITE(                                                                      &
-         fmt = "(f9.1)",                                                        &
+         FMT = "(f9.1)",                                                        &
         unit = OUTPUT_UNIT                                                      &
     ) SUM(arr)
 
