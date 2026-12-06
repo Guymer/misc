@@ -70,6 +70,7 @@ if __name__ == "__main__":
         # Check that the basic required files are present ...
         requiredFiles = [
             ".editorconfig",
+            ".fortitude.toml",
             ".gitignore",
             ".mypy.ini",
             ".pylint.ini",
@@ -106,31 +107,6 @@ if __name__ == "__main__":
         if not onGitHub:
             continue
 
-        # Determine if it has any BASH scripts and check that the required
-        # GitHub Action workflow YAML file is present ...
-        hasBash = False
-        for gFile in gFiles:
-            if gFile.endswith(".sh"):
-                hasBash = True
-                break
-        if hasBash and ".github/workflows/shellcheck.yaml" not in gFiles:
-            print(f"\"{dName}/.github/workflows/shellcheck.yaml\" is missing.")
-            shutil.copy(
-                f"{os.path.dirname(os.path.realpath(__file__))}/.github/workflows/shellcheck.yaml",
-                f"{dName}/.github/workflows/shellcheck.yaml",
-            )
-            subprocess.run(
-                ["git", "add", "--intent-to-add", ".github/workflows/shellcheck.yaml"],
-                   check = True,
-                     cwd = dName,
-                encoding = "utf-8",
-                  stderr = subprocess.DEVNULL,
-                  stdout = subprocess.DEVNULL,
-                 timeout = args.timeout,
-            )
-        if not hasBash and ".github/workflows/shellcheck.yaml" in gFiles:
-            print(f"\"{dName}/.github/workflows/shellcheck.yaml\" is present but shouldn't be.")
-
         # Determine if it has any FORTRAN programs and check that the required
         # GitHub Action workflow YAML file is present ...
         hasFortran = False
@@ -155,53 +131,3 @@ if __name__ == "__main__":
             )
         if not hasFortran and ".github/workflows/gmake.yaml" in gFiles:
             print(f"\"{dName}/.github/workflows/gmake.yaml\" is present but shouldn't be.")
-
-        # Determine if it has any Python scripts and check that the required
-        # GitHub Action workflow YAML file is present ...
-        hasPython = False
-        for gFile in gFiles:
-            if gFile.endswith(".py"):
-                hasPython = True
-                break
-        if hasPython and ".github/workflows/mypy.yaml" not in gFiles:
-            print(f"\"{dName}/.github/workflows/mypy.yaml\" is missing.")
-            shutil.copy(
-                f"{os.path.dirname(os.path.realpath(__file__))}/.github/workflows/mypy.yaml",
-                f"{dName}/.github/workflows/mypy.yaml",
-            )
-            subprocess.run(
-                ["git", "add", "--intent-to-add", ".github/workflows/mypy.yaml"],
-                   check = True,
-                     cwd = dName,
-                encoding = "utf-8",
-                  stderr = subprocess.DEVNULL,
-                  stdout = subprocess.DEVNULL,
-                 timeout = args.timeout,
-            )
-        if not hasPython and ".github/workflows/mypy.yaml" in gFiles:
-            print(f"\"{dName}/.github/workflows/mypy.yaml\" is present but shouldn't be.")
-
-        # Determine if it has any Python scripts and check that the required
-        # GitHub Action workflow YAML file is present ...
-        hasPython = False
-        for gFile in gFiles:
-            if gFile.endswith(".py"):
-                hasPython = True
-                break
-        if hasPython and ".github/workflows/pylint.yaml" not in gFiles:
-            print(f"\"{dName}/.github/workflows/pylint.yaml\" is missing.")
-            shutil.copy(
-                f"{os.path.dirname(os.path.realpath(__file__))}/.github/workflows/pylint.yaml",
-                f"{dName}/.github/workflows/pylint.yaml",
-            )
-            subprocess.run(
-                ["git", "add", "--intent-to-add", ".github/workflows/pylint.yaml"],
-                   check = True,
-                     cwd = dName,
-                encoding = "utf-8",
-                  stderr = subprocess.DEVNULL,
-                  stdout = subprocess.DEVNULL,
-                 timeout = args.timeout,
-            )
-        if not hasPython and ".github/workflows/pylint.yaml" in gFiles:
-            print(f"\"{dName}/.github/workflows/pylint.yaml\" is present but shouldn't be.")
