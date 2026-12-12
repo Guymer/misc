@@ -29,6 +29,18 @@ checkRequiredFiles.py
 commit.sh
 diff.sh
 fortranlib
+funcs/__init__.py
+funcs/checkAddArgument.py
+funcs/checkCartopy.py
+funcs/checkDump.py
+funcs/checkImread.py
+funcs/checkLegend.py
+funcs/checkMap.py
+funcs/checkMode.py
+funcs/checkOpen.py
+funcs/checkPost.py
+funcs/checkRun.py
+funcs/checkZip.py
 git-files.txt
 grep.sh
 ISO 3166-1.json
