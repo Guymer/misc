@@ -143,6 +143,7 @@ if __name__ == "__main__":
             json.dump(
                 rawNucs,
                 fObj,
+                   allow_nan = False,
                 ensure_ascii = False,
                       indent = 4,
                    sort_keys = True,
@@ -233,6 +234,7 @@ if __name__ == "__main__":
             json.dump(
                 simple,
                 fObj,
+                   allow_nan = False,
                 ensure_ascii = False,
                       indent = 4,
                    sort_keys = True,

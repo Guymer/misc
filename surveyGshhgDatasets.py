@@ -106,10 +106,15 @@ if __name__ == "__main__":
                 del db[record.attributes["id"]]["attributes"]["id"]
 
             # Save database ...
-            with open(f"surveyGshhgDatasets/gshhgRes={gshhgRes}_gshhgLevel={gshhgLevel}.json", mode = "wt", encoding = "utf-8") as fObj:
+            with open(
+                f"surveyGshhgDatasets/gshhgRes={gshhgRes}_gshhgLevel={gshhgLevel}.json",
+                encoding = "utf-8",
+                    mode = "wt",
+            ) as fObj:
                 json.dump(
                     db,
                     fObj,
+                       allow_nan = False,
                     ensure_ascii = False,
                           indent = 4,
                        sort_keys = True,

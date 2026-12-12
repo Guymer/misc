@@ -26,10 +26,15 @@ if __name__ == "__main__":
     modules.sort(key = str.lower)
 
     # Save the module list ...
-    with open(f"Python {sys.version_info.major}.{sys.version_info.minor} Standard Modules.json", mode = "wt", encoding = "utf-8") as fObj:
+    with open(
+        f"Python {sys.version_info.major}.{sys.version_info.minor} Standard Modules.json",
+        encoding = "utf-8",
+            mode = "wt",
+    ) as fObj:
         json.dump(
             modules,
             fObj,
+               allow_nan = False,
             ensure_ascii = False,
                   indent = 4,
                sort_keys = True,
