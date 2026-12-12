@@ -3,6 +3,7 @@
 # Import sub-functions ...
 from .checkAddArgument import checkAddArgument
 from .checkCartopy import checkCartopy
+from .checkDump import checkDump
 from .checkImread import checkImread
 from .checkLegend import checkLegend
 from .checkMap import checkMap

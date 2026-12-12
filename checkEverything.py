@@ -75,12 +75,10 @@ if __name__ == "__main__":
         for body in tree.body:
             # Loop over nodes in the body ...
             for node in ast.walk(body):
-                # TODO: Think about adding `allow_nan = False,` to all
-                #       `json.dump()` so that strict JSON is always written.
-
                 # Check everything ...
                 funcs.checkAddArgument(node, fName)
                 funcs.checkCartopy(node, fName)
+                funcs.checkDump(node, fName)
                 funcs.checkImread(node, fName)
                 funcs.checkLegend(node, fName)
                 funcs.checkMap(node, fName)
