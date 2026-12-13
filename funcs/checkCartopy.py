@@ -37,15 +37,22 @@ def checkCartopy(
     if not nodeIn.func.value.id.startswith("ax"):
         return
 
-    # Print message if this function call does not set the "regrid_shape"
-    # keyword argument ...
+    # Check if this function call is an overloaded one from Cartopy ...
     setsKeyword = False
     for keyword in nodeIn.keywords:
-        if keyword.arg == "regrid_shape":
+        if keyword.arg == "transform":
             setsKeyword = True
             break
-    if not setsKeyword:
-        print(f"\"{fNameIn}\" has a \"{nodeIn.func.value.id}.{nodeIn.func.attr}()\" call without specifying \"regrid_shape\".")
+    if setsKeyword:
+        # Print message if this function call does not set the "regrid_shape"
+        # keyword argument ...
+        setsKeyword = False
+        for keyword in nodeIn.keywords:
+            if keyword.arg == "regrid_shape":
+                setsKeyword = True
+                break
+        if not setsKeyword:
+            print(f"\"{fNameIn}\" has a \"{nodeIn.func.value.id}.{nodeIn.func.attr}()\" call without specifying \"regrid_shape\".")
 
     # Print message if this function call sets the "interpolation" keyword
     # argument ...
