@@ -7,8 +7,8 @@ def checkDump(
     /,
 ):
     """
-    Check that all "json.dump()" calls and "json.dumps()" calls specify
-    "allow_nan".
+    Check that all "geojson.dump()" calls, "geojson.dumps()" calls,
+    "json.dump()" calls and "json.dumps()" calls specify "allow_nan".
     """
 
     # Import standard modules ...
@@ -22,8 +22,8 @@ def checkDump(
     if not isinstance(nodeIn.func, ast.Attribute):
         return
 
-    # Skip this function call if it is not a "json.dump()" call or a
-    # "json.dumps()" call ...
+    # Skip this function call if it is not a "geojson.dump()" call or a
+    # "geojson.dumps()" call or a "json.dump()" call or a "json.dumps()" call ...
     if nodeIn.func.attr not in (
         "dump",
         "dumps",
@@ -31,7 +31,10 @@ def checkDump(
         return
     if not isinstance(nodeIn.func.value, ast.Name):
         return
-    if nodeIn.func.value.id != "json":
+    if nodeIn.func.value.id not in (
+        "geojson",
+        "json",
+    ):
         return
 
     # Skip this function call if it specifies "allow_nan" ...
@@ -44,4 +47,4 @@ def checkDump(
         return
 
     # Print ...
-    print(f"\"{fNameIn}\" calls the \"json.{nodeIn.func.attr}()\" without specifying \"allow_nan\".")
+    print(f"\"{fNameIn}\" calls the \"{nodeIn.func.value.id}.{nodeIn.func.attr}()\" without specifying \"allow_nan\".")
