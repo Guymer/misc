@@ -52,6 +52,39 @@ if __name__ == "__main__":
             "rightDist",
             "rightLat",
             "rightLon",
+
+            "background",               # Lots of functions.
+            "cacheDir",                 # Lots of functions.
+            "coastlines_edgecolor",     # pyguymer3.geo.add_axis()
+            "coastlines_facecolor",     # pyguymer3.geo.add_axis()
+            "coastlines_levels",        # pyguymer3.geo.add_axis()
+            "coastlines_linestyle",     # pyguymer3.geo.add_axis()
+            "coastlines_linewidth",     # pyguymer3.geo.add_axis()
+            "coastlines_zorder",        # pyguymer3.geo.add_axis()
+            "cookies",                  # Lots of functions.
+            "ensureNFC",                # Lots of functions.
+            "globalRatio",              # pyguymer3.geo.create_image_of_points()
+            "gridlines_int",            # pyguymer3.geo.add_axis()
+            "gridlines_linecolor",      # pyguymer3.geo.add_axis()
+            "gridlines_linestyle",      # pyguymer3.geo.add_axis()
+            "gridlines_linewidth",      # pyguymer3.geo.add_axis()
+            "gridlines_zorder",         # pyguymer3.geo.add_axis()
+            "headers",                  # Lots of functions.
+            "ignorableFiles",           # pyguymer3.remove_almost_empty_directories()
+            "maxDOP",                   # pyguymer3.image.EXIF_datetime()
+            "maxImagePixels",           # Lots of functions.
+            "mergedTileName",           # Lots of functions.
+            "pool",                     # Lots of functions.
+            "prefix",                   # Lots of functions.
+            "recursive",                # Lots of functions.
+            "setModificationTime",      # Lots of functions.
+            "useDOP",                   # pyguymer3.image.EXIF_datetime()
+            "useGPS",                   # pyguymer3.image.EXIF_datetime()
+
+            "gs",                       # A MatPlotLib subplot arrangement.
+            "nrows",                    # A MatPlotLib subplot arrangement.
+            "ncols",                    # A MatPlotLib subplot arrangement.
+            "index",                    # A MatPlotLib subplot arrangement.
         ],
            dest = "unImpKwArgs",
            help = "the \"un-important\" keyword-only arguments to not check for if \"--lite\"",
