@@ -40,79 +40,35 @@ if __name__ == "__main__":
     parser.add_argument(
         "--un-important-keyword-arguments",
         default = [
-            "atomicParsleyPath",
-            "exiftoolPath",
-            "gifsiclePath",
-            "gitPath",
-            "jpegtranPath",
-            "lsdvdPath",
-            "metaflacPath",
-            "mp4filePath",
-            "mp4tagsPath",
-            "mplayerPath",
-            "optipngPath",
-            "pkgPath",
-            "portPath",
-            "tarPath",
-            "xzPath",
-            "zypperPath",
-
-            "angConv",                  # pyguymer3.geo.find_min_max_dist_bearing()
             "background",               # Lots of functions.
             "cacheDir",                 # Lots of functions.
-            "calcAdaptive",             # Lots of functions.
-            "calcAverage",              # Lots of functions.
-            "calcNone",                 # Lots of functions.
-            "calcPaeth",                # Lots of functions.
-            "calcSub",                  # Lots of functions.
-            "calcUp",                   # Lots of functions.
-            "choices",                  # Lots of functions.
-            "chunksize",                # Lots of functions.
             "coastlines_edgecolor",     # pyguymer3.geo.add_axis()
             "coastlines_facecolor",     # pyguymer3.geo.add_axis()
             "coastlines_levels",        # pyguymer3.geo.add_axis()
             "coastlines_linestyle",     # pyguymer3.geo.add_axis()
             "coastlines_linewidth",     # pyguymer3.geo.add_axis()
-            "coastlines_resolution",    # pyguymer3.geo.add_axis()
             "coastlines_zorder",        # pyguymer3.geo.add_axis()
             "cookies",                  # Lots of functions.
-            "crf",                      # pyguymer3.media.images2mp4()
             "ensureNFC",                # Lots of functions.
-            "eps",                      # Lots of functions.
-            "extent",                   # pyguymer3.geo.add_map_background()
-            "form",                     # pyguymer3.media.images2mp4()
+            "globalRatio",              # pyguymer3.geo.create_image_of_points()
             "gridlines_int",            # pyguymer3.geo.add_axis()
             "gridlines_linecolor",      # pyguymer3.geo.add_axis()
             "gridlines_linestyle",      # pyguymer3.geo.add_axis()
             "gridlines_linewidth",      # pyguymer3.geo.add_axis()
             "gridlines_zorder",         # pyguymer3.geo.add_axis()
             "headers",                  # Lots of functions.
-            "iceOcean",                 # pyguymer3.geo.add_GSHHG_map()
             "ignorableFiles",           # pyguymer3.remove_almost_empty_directories()
-            "islandLake",               # pyguymer3.geo.add_GSHHG_map()
-            "lakeLand",                 # pyguymer3.geo.add_GSHHG_map()
-            "landOcean",                # pyguymer3.geo.add_GSHHG_map()
-            "level",                    # pyguymer3.media.images2mp4()
-            "lossless",                 # Lots of functions.
+            "maxDOP",                   # pyguymer3.image.EXIF_datetime()
             "maxImagePixels",           # Lots of functions.
-            "method",                   # Lots of functions.
-            "minimize_size",            # Lots of functions.
-            "name",                     # pyguymer3.geo.add_map_background()
-            "physical",                 # pyguymer3.geo.add_NE_map()
-            "pondIsland",               # pyguymer3.geo.add_GSHHG_map()
+            "mergedTileName",           # Lots of functions.
             "pool",                     # Lots of functions.
             "prefix",                   # Lots of functions.
-            "profile",                  # pyguymer3.media.images2mp4()
-            "progressive",              # Lots of functions.
-            "quality",                  # Lots of functions.
-            "ramLimit",                 # Lots of functions.
+            "recursive",                # Lots of functions.
             "setModificationTime",      # Lots of functions.
-            "strict",                   # pyguymer3.geo.getRecordAttribute()
-            "tol",                      # Lots of functions.
-            "useSciPy",                 # pyguymer3.geo.find_middle_of_locs()
+            "useDOP",                   # pyguymer3.image.EXIF_datetime()
+            "useGPS",                   # pyguymer3.image.EXIF_datetime()
 
             "gs",                       # A MatPlotLib subplot arrangement.
-
             "nrows",                    # A MatPlotLib subplot arrangement.
             "ncols",                    # A MatPlotLib subplot arrangement.
             "index",                    # A MatPlotLib subplot arrangement.
